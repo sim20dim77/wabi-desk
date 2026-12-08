@@ -1,0 +1,292 @@
+<script setup lang="ts">
+import { ArrowUpRight, MapPin } from 'lucide-vue-next'
+import { computed } from 'vue'
+
+import { formatTimezoneOffset } from '@/lib/format'
+import type { City } from '@/types/city'
+
+const props = defineProps<{
+  city: City
+  now: Date
+}>()
+
+const region = computed(() =>
+  props.city.admin1 && props.city.admin1 !== props.city.name ? props.city.admin1 : null,
+)
+
+const location = computed(() => [region.value, props.city.country].filter(Boolean).join(' · '))
+
+const compactCoordinates = computed(
+  () => `${props.city.latitude.toFixed(4)}° / ${props.city.longitude.toFixed(4)}°`,
+)
+
+const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city.timezone))
+</script>
+
+<template>
+  <aside class="sidebar" aria-label="Текущий город и избранное">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-opacity="0.35" />
+        <path
+          d="M14 0v28M0 14h28"
+          stroke="currentColor"
+          stroke-opacity="0.18"
+          stroke-width="0.75"
+        />
+        <circle cx="14" cy="14" r="4" fill="var(--accent)" />
+      </svg>
+      <span class="brand__name">ATLAS</span>
+    </div>
+    <p class="brand__subtitle">Погодный атлас / 01</p>
+
+    <div class="sidebar__body">
+      <section class="section" aria-labelledby="current-city-heading">
+        <div class="section__head">
+          <span class="section__index">01</span>
+          <h2 id="current-city-heading" class="section__title">Текущий город</h2>
+          <MapPin class="section__icon" :size="13" :stroke-width="1.5" aria-hidden="true" />
+        </div>
+
+        <p class="city__name">{{ city.name }}</p>
+        <p class="city__location">{{ location }}</p>
+
+        <dl class="city__facts">
+          <div class="city__fact">
+            <dt>Координаты</dt>
+            <dd class="city__fact-value">{{ compactCoordinates }}</dd>
+          </div>
+          <div class="city__fact">
+            <dt>Часовой пояс</dt>
+            <dd class="city__fact-value">
+              {{ timezoneOffset }}
+              <span class="city__fact-sub">{{ city.timezone }}</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="favorites-heading">
+        <div class="section__head">
+          <span class="section__index">02</span>
+          <h2 id="favorites-heading" class="section__title">Избранное</h2>
+        </div>
+
+        <p class="empty__title">Пока пусто</p>
+        <p class="empty__hint">Сохранённые города появятся здесь.</p>
+      </section>
+    </div>
+
+    <footer class="sidebar__footer">
+      <a
+        class="source-link"
+        href="https://open-meteo.com"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <span>Open-Meteo</span>
+        <ArrowUpRight :size="12" :stroke-width="1.5" aria-hidden="true" />
+      </a>
+      <span>ATLAS / 2026</span>
+    </footer>
+  </aside>
+</template>
+
+<style scoped>
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: var(--space-7) var(--space-6) var(--space-6);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand__mark {
+  width: 26px;
+  height: 26px;
+  color: var(--ink);
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 300;
+  letter-spacing: 0.24em;
+  line-height: 1;
+}
+
+.brand__subtitle {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.sidebar__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: clamp(48px, 8vh, 82px);
+}
+
+.section__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.section__index {
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.section__title {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.section__icon {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.city__name {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.city__location {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.city__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+}
+
+.city__fact dt {
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.city__fact-value {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.city__fact-sub {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+}
+
+.empty__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.empty__hint {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sidebar__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.source-link:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: var(--space-6);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
+
+  .sidebar__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+  }
+
+  .sidebar__footer {
+    margin-top: var(--space-6);
+  }
+}
+
+@media (max-width: 720px) {
+  .sidebar__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

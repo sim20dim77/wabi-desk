@@ -1,0 +1,27 @@
+:root {
+  --bg: #f2f1ed;
+  --surface: #f7f6f2;
+  --ink: #22211f;
+  --muted: #8b8983;
+  --line: rgba(34, 33, 31, 0.14);
+  --accent: #e4586b;
+
+  --font-display: 'Manrope Variable', 'Manrope', sans-serif;
+  --font-text: 'Inter Variable', 'Inter', sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 56px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+
+  --sidebar-width: 312px;
+  --content-max: 1600px;
+}
