@@ -100,6 +100,35 @@ describe('weather store', () => {
     expect(store.updatedAt).toBeNull()
   })
 
+  it('ignores a late response from the previous city after switching', async () => {
+    const fetchMock = stubFetch()
+    let resolveFirst: (response: Response) => void = () => undefined
+    fetchMock.mockReturnValueOnce(
+      new Promise<Response>((resolve) => {
+        resolveFirst = resolve
+      }),
+    )
+    const kazanForecast = {
+      ...forecastFixture,
+      current: { ...forecastFixture.current, temperature_2m: 5 },
+    }
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify(kazanForecast), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    )
+
+    const store = useWeatherStore()
+    const moscow = store.load(DEFAULT_CITY)
+    await store.load(KAZAN)
+    resolveFirst(forecastResponse())
+    await moscow
+
+    expect(store.forecast?.current.temperature_2m).toBe(5)
+    expect(store.status).toBe('success')
+  })
+
   it('ignores a response that arrives after cancel', async () => {
     const fetchMock = stubFetch()
     let resolveFetch: (response: Response) => void = () => undefined

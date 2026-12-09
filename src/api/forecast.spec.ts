@@ -65,6 +65,22 @@ describe('fetchForecast', () => {
     })
   })
 
+  it('accepts a missing UV index for a day', async () => {
+    const fetchMock = stubFetch()
+    const payload = structuredClone(forecastFixture)
+    payload.daily.uv_index_max[0] = null
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    )
+
+    const result = await fetchForecast(DEFAULT_CITY)
+
+    expect(result.daily.uv_index_max[0]).toBeNull()
+  })
+
   it('rejects an unexpected response shape', async () => {
     const fetchMock = stubFetch()
     fetchMock.mockResolvedValue(

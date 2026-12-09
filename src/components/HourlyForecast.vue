@@ -13,7 +13,7 @@ defineProps<{
   <section class="hourly" aria-labelledby="hourly-heading">
     <h2 id="hourly-heading" class="hourly__title">Почасовой прогноз</h2>
 
-    <ol class="hourly__list">
+    <ol class="hourly__list" tabindex="0" aria-labelledby="hourly-heading">
       <li
         v-for="(item, index) in items"
         :key="item.time"
@@ -79,7 +79,7 @@ defineProps<{
 }
 
 .hourly__item--now .hourly__time {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 500;
 }
 

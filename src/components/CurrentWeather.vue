@@ -164,7 +164,7 @@ const range = computed(
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1100px) and (max-width: 1279px) {
   .current__hero {
     grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
     gap: clamp(24px, 3vw, 40px);
@@ -180,7 +180,7 @@ const range = computed(
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1099px) {
   .current__hero {
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(28px, 5vw, 44px);
@@ -198,7 +198,7 @@ const range = computed(
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .current__meta {
     width: 100%;
   }

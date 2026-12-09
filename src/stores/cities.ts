@@ -2,8 +2,33 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
 import { DEFAULT_CITY } from '@/data/cities'
-import { citiesMatch, isFavoriteCity } from '@/lib/cities'
+import { citiesMatch, isCity, isFavoriteCity } from '@/lib/cities'
+import { isRecord } from '@/lib/guards'
+import { safeLocalStorage } from '@/lib/storage'
 import type { City } from '@/types/city'
+
+interface CitiesState {
+  currentCity: City
+  favorites: City[]
+}
+
+function restoreCitiesState(raw: string): CitiesState {
+  const fallback: CitiesState = { currentCity: { ...DEFAULT_CITY }, favorites: [] }
+
+  let value: unknown
+  try {
+    value = JSON.parse(raw)
+  } catch {
+    return fallback
+  }
+
+  if (!isRecord(value)) return fallback
+
+  return {
+    currentCity: isCity(value.currentCity) ? value.currentCity : fallback.currentCity,
+    favorites: Array.isArray(value.favorites) ? value.favorites.filter(isCity) : [],
+  }
+}
 
 export const useCitiesStore = defineStore(
   'cities',
@@ -47,6 +72,11 @@ export const useCitiesStore = defineStore(
     persist: {
       key: 'atlas:cities:v1',
       pick: ['currentCity', 'favorites'],
+      storage: safeLocalStorage,
+      serializer: {
+        serialize: JSON.stringify,
+        deserialize: restoreCitiesState,
+      },
     },
   },
 )

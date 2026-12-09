@@ -63,7 +63,6 @@ const DAILY_NUMBER_FIELDS = [
   'weather_code',
   'temperature_2m_max',
   'temperature_2m_min',
-  'uv_index_max',
   'precipitation_probability_max',
 ] as const
 
@@ -73,6 +72,10 @@ function isNumberArray(value: unknown): value is number[] {
 
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === 'string')
+}
+
+function isNullableNumberArray(value: unknown): value is (number | null)[] {
+  return Array.isArray(value) && value.every((item) => item === null || typeof item === 'number')
 }
 
 function isCurrentWeather(value: unknown): value is CurrentWeather {
@@ -100,6 +103,9 @@ function isDailyWeather(value: unknown): value is DailyWeather {
 
   if (!isStringArray(value.sunrise) || value.sunrise.length !== time.length) return false
   if (!isStringArray(value.sunset) || value.sunset.length !== time.length) return false
+  if (!isNullableNumberArray(value.uv_index_max) || value.uv_index_max.length !== time.length) {
+    return false
+  }
 
   return DAILY_NUMBER_FIELDS.every((field) => {
     const series = value[field]

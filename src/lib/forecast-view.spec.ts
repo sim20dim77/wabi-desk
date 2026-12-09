@@ -56,6 +56,13 @@ describe('selectDailyRows', () => {
 })
 
 describe('buildForecastView', () => {
+  it('keeps a missing UV index as null instead of zero', () => {
+    const daily = structuredClone(forecastFixture.daily)
+    daily.uv_index_max[0] = null
+
+    expect(buildForecastView({ ...forecastFixture, daily }).today.uvIndexMax).toBeNull()
+  })
+
   it('summarizes today from the first daily entry', () => {
     const view = buildForecastView(forecastFixture)
 

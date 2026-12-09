@@ -214,7 +214,7 @@ function placeLabel(city: City): string {
 }
 
 .search__close:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .search__head {
@@ -222,7 +222,7 @@ function placeLabel(city: City): string {
 }
 
 .search__eyebrow {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -313,11 +313,12 @@ function placeLabel(city: City): string {
   font-weight: 300;
   letter-spacing: -0.03em;
   line-height: 1.15;
+  overflow-wrap: anywhere;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .search__result:hover .search__name {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .search__place {
@@ -411,7 +412,7 @@ function placeLabel(city: City): string {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .search__panel {
     padding: var(--space-5);
   }

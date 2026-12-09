@@ -40,10 +40,10 @@ const emit = defineEmits<{
 }
 
 .favorite--pressed {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .favorite--pressed:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 </style>

@@ -139,7 +139,7 @@ const updatedClock = computed(() =>
 
 .topbar__icon:disabled {
   cursor: progress;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .topbar__spin {
@@ -152,7 +152,7 @@ const updatedClock = computed(() =>
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .topbar {
     align-items: flex-start;
     flex-direction: column;

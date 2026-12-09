@@ -88,27 +88,29 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
           <h2 id="favorites-heading" class="section__title">Избранное</h2>
         </div>
 
-        <ul v-if="favorites.length > 0" class="favorites">
-          <li v-for="(favorite, index) in favorites" :key="favorite.id" class="favorites__item">
-            <button
-              type="button"
-              class="favorites__select"
-              :aria-current="isActive(favorite) ? 'true' : undefined"
-              @click="emit('select', favorite)"
-            >
-              <span class="favorites__index">{{ favoriteIndex(index) }}</span>
-              <span class="favorites__name">{{ favorite.name }}</span>
-            </button>
-            <button
-              type="button"
-              class="favorites__remove"
-              :aria-label="`Удалить из избранного: ${favorite.name}`"
-              @click="emit('remove', favorite)"
-            >
-              <X :size="14" :stroke-width="1.5" aria-hidden="true" />
-            </button>
-          </li>
-        </ul>
+        <nav v-if="favorites.length > 0" aria-label="Избранные города">
+          <ul class="favorites">
+            <li v-for="(favorite, index) in favorites" :key="favorite.id" class="favorites__item">
+              <button
+                type="button"
+                class="favorites__select"
+                :aria-current="isActive(favorite) ? 'true' : undefined"
+                @click="emit('select', favorite)"
+              >
+                <span class="favorites__index">{{ favoriteIndex(index) }}</span>
+                <span class="favorites__name">{{ favorite.name }}</span>
+              </button>
+              <button
+                type="button"
+                class="favorites__remove"
+                :aria-label="`Удалить из избранного: ${favorite.name}`"
+                @click="emit('remove', favorite)"
+              >
+                <X :size="14" :stroke-width="1.5" aria-hidden="true" />
+              </button>
+            </li>
+          </ul>
+        </nav>
 
         <div v-else>
           <p class="empty__title">Пока пусто</p>
@@ -197,7 +199,7 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
 }
 
 .section__index {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -224,6 +226,7 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
   font-weight: 300;
   letter-spacing: -0.04em;
   line-height: 1.05;
+  overflow-wrap: anywhere;
 }
 
 .city__location {
@@ -319,15 +322,16 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
   font-size: 18px;
   font-weight: 300;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .favorites__select:hover .favorites__name {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .favorites__select[aria-current='true'] .favorites__index {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .favorites__select[aria-current='true'] .favorites__name::before {
@@ -352,7 +356,7 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
 }
 
 .favorites__remove:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .empty__action {
@@ -368,7 +372,7 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
 }
 
 .empty__action:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 
@@ -389,7 +393,7 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
 }
 
 .sidebar__search:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .sidebar__footer {
@@ -416,10 +420,10 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
 }
 
 .source-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1099px) {
   .sidebar {
     position: static;
     height: auto;
@@ -439,9 +443,20 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
   .sidebar__footer {
     margin-top: var(--space-6);
   }
+
+  .favorites {
+    flex-direction: row;
+    gap: var(--space-6);
+    overflow-x: auto;
+  }
+
+  .favorites__item {
+    flex: 0 0 auto;
+    border-bottom: 0;
+  }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .sidebar__body {
     grid-template-columns: minmax(0, 1fr);
   }

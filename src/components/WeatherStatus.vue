@@ -31,9 +31,9 @@ const emit = defineEmits<{
       {{ props.status === 'error' ? 'Сбой соединения' : 'Загрузка данных' }}
     </p>
 
-    <h2 class="status__title">
+    <h1 class="status__title">
       {{ props.status === 'error' ? 'Не удалось загрузить погоду' : 'Смотрим на небо' }}
-    </h2>
+    </h1>
 
     <p class="status__message">
       {{
@@ -119,7 +119,7 @@ const emit = defineEmits<{
 }
 
 .status--error .status__kicker {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .status__title {

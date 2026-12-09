@@ -76,7 +76,7 @@ function chooseCity(city: City): void {
         @search="searchOpen = true"
       />
 
-      <div class="main__content">
+      <div class="main__content" :aria-busy="weather.status === 'loading'">
         <template v-if="view">
           <StaleNotice
             v-if="weather.status === 'error'"
@@ -157,13 +157,13 @@ function chooseCity(city: City): void {
   text-transform: uppercase;
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1100px) and (max-width: 1279px) {
   .main {
     padding: var(--space-6) var(--space-7) var(--space-5);
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1099px) {
   .app {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -177,7 +177,7 @@ function chooseCity(city: City): void {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .main {
     padding: var(--space-5);
   }

@@ -36,7 +36,7 @@ const metrics = computed<Metric[]>(() => [
   },
   {
     label: 'УФ-индекс',
-    value: String(Math.round(props.today.uvIndexMax)),
+    value: props.today.uvIndexMax === null ? '—' : String(Math.round(props.today.uvIndexMax)),
     note: 'максимум за день',
   },
   {
@@ -117,14 +117,14 @@ const metrics = computed<Metric[]>(() => [
 
 .details__note {
   margin-left: auto;
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-text);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.14em;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .details__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

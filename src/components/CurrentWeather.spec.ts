@@ -97,6 +97,21 @@ describe('CurrentWeather', () => {
     expect(wrapper.get('.favorite').attributes('aria-pressed')).toBe('true')
   })
 
+  it('shows a dash instead of a missing UV index', () => {
+    const view = buildForecastView(forecastFixture)
+    const wrapper = mount(CurrentWeather, {
+      props: {
+        city: DEFAULT_CITY,
+        current: view.current,
+        today: { ...view.today, uvIndexMax: null },
+        favorite: false,
+      },
+    })
+    const uv = wrapper.findAll('.details__item').find((item) => item.text().includes('УФ'))
+
+    expect(uv?.get('.details__value').text()).toContain('—')
+  })
+
   it('shows the city coordinates under the orb', () => {
     const wrapper = mountCurrentWeather()
 

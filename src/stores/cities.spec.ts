@@ -1,7 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { createApp, nextTick } from 'vue'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { DEFAULT_CITY } from '@/data/cities'
 import { citiesMatch } from '@/lib/cities'
@@ -100,6 +100,61 @@ describe('cities store', () => {
     store.setCurrentCity({ ...DEFAULT_CITY, name: 'Moscow', latitude: 55.756, longitude: 37.617 })
 
     expect(store.currentCity.name).toBe('Москва')
+  })
+
+  describe('damaged storage', () => {
+    const KEY = 'atlas:cities:v1'
+
+    function startStore() {
+      const pinia = createPinia()
+      pinia.use(piniaPluginPersistedstate)
+      createApp({ render: () => null }).use(pinia)
+      setActivePinia(pinia)
+      return useCitiesStore()
+    }
+
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    it('falls back to Moscow when the stored JSON is broken', () => {
+      localStorage.setItem(KEY, '{not json')
+
+      const store = startStore()
+
+      expect(store.currentCity).toEqual(DEFAULT_CITY)
+      expect(store.favorites).toEqual([])
+    })
+
+    it('ignores a malformed selected city and drops malformed favorites', () => {
+      localStorage.setItem(
+        KEY,
+        JSON.stringify({
+          currentCity: { name: 'Без координат' },
+          favorites: [{ id: 1 }, 'Токио', { ...DEFAULT_CITY, id: 2, name: 'Тверь' }],
+        }),
+      )
+
+      const store = startStore()
+
+      expect(store.currentCity).toEqual(DEFAULT_CITY)
+      expect(store.favorites.map((city) => city.name)).toEqual(['Тверь'])
+    })
+
+    it('keeps working when localStorage is unavailable', () => {
+      vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+        throw new DOMException('Access denied', 'SecurityError')
+      })
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+        throw new DOMException('Quota exceeded', 'QuotaExceededError')
+      })
+
+      const store = startStore()
+      store.addFavorite({ ...DEFAULT_CITY, id: 3, name: 'Казань', latitude: 55.7963 })
+
+      expect(store.currentCity).toEqual(DEFAULT_CITY)
+      expect(store.favorites).toHaveLength(1)
+    })
   })
 
   describe('after a reload', () => {

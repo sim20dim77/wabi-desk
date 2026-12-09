@@ -138,7 +138,7 @@ const coordinates = computed(() => formatCoordinates(props.city.latitude, props.
   white-space: nowrap;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1099px) {
   .orb-block {
     width: min(100%, 400px);
   }

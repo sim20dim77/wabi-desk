@@ -20,7 +20,7 @@ export interface DailyRow {
 export interface TodaySummary {
   min: number
   max: number
-  uvIndexMax: number
+  uvIndexMax: number | null
   sunrise: string
   sunset: string
 }

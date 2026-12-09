@@ -2,9 +2,10 @@
   --bg: #f2f1ed;
   --surface: #f7f6f2;
   --ink: #22211f;
-  --muted: #8b8983;
+  --muted: #6f6d67;
   --line: rgba(34, 33, 31, 0.14);
   --accent: #e4586b;
+  --accent-text: #c0394d;
 
   --font-display: 'Manrope Variable', 'Manrope', sans-serif;
   --font-text: 'Inter Variable', 'Inter', sans-serif;

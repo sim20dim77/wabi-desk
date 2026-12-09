@@ -110,7 +110,7 @@ defineProps<{
   background: var(--accent);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .daily__row {
     grid-template-columns: 88px 32px 1fr 48px 48px;
   }

@@ -30,13 +30,13 @@ const emit = defineEmits<{
   align-items: center;
   justify-content: space-between;
   gap: var(--space-5);
+  margin: var(--space-5) 0;
   padding-bottom: var(--space-4);
-  margin-bottom: var(--space-5);
   border-bottom: 1px solid var(--line);
 }
 
 .stale__title {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.18em;
