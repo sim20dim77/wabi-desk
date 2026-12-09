@@ -4,7 +4,8 @@ import {
   formatCityClock,
   formatCityDate,
   formatCoordinates,
-  formatObservationTime,
+  formatLocalTime,
+  formatLocalWeekday,
   formatTemperature,
   formatTemperatureSpeech,
   formatTimezoneOffset,
@@ -71,9 +72,17 @@ describe('city time formatting', () => {
   })
 })
 
-describe('formatObservationTime', () => {
+describe('formatLocalTime', () => {
   it('extracts local time from an API string without creating a Date', () => {
-    expect(formatObservationTime('2026-12-08T14:05')).toBe('14:05')
-    expect(formatObservationTime('неизвестно')).toBe('неизвестно')
+    expect(formatLocalTime('2026-12-08T14:05')).toBe('14:05')
+    expect(formatLocalTime('2026-12-08T23:00')).toBe('23:00')
+    expect(formatLocalTime('неизвестно')).toBe('неизвестно')
+  })
+})
+
+describe('formatLocalWeekday', () => {
+  it('returns the weekday of a local date string regardless of the runtime timezone', () => {
+    expect(formatLocalWeekday('2026-12-08')).toBe('Вт')
+    expect(formatLocalWeekday('2026-12-09')).toBe('Ср')
   })
 })

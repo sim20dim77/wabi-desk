@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RotateCw } from 'lucide-vue-next'
 import { computed } from 'vue'
 
 import { formatCityClock, formatCityDate } from '@/lib/format'
@@ -6,10 +7,19 @@ import { formatCityClock, formatCityDate } from '@/lib/format'
 const props = defineProps<{
   now: Date
   timeZone: string
+  updatedAt: Date | null
+  refreshing: boolean
+}>()
+
+const emit = defineEmits<{
+  refresh: []
 }>()
 
 const clock = computed(() => formatCityClock(props.now, props.timeZone))
 const date = computed(() => formatCityDate(props.now, props.timeZone))
+const updatedClock = computed(() =>
+  props.updatedAt ? formatCityClock(props.updatedAt, props.timeZone) : null,
+)
 </script>
 
 <template>
@@ -19,11 +29,32 @@ const date = computed(() => formatCityDate(props.now, props.timeZone))
       Погода сейчас
     </p>
 
-    <p class="topbar__time">
-      <time :datetime="now.toISOString()">{{ clock }}</time>
-      <span class="topbar__sep" aria-hidden="true">/</span>
-      <span>{{ date }}</span>
-    </p>
+    <div class="topbar__actions">
+      <p class="topbar__time">
+        <time :datetime="now.toISOString()">{{ clock }}</time>
+        <span class="topbar__sep" aria-hidden="true">/</span>
+        <span>{{ date }}</span>
+      </p>
+
+      <p v-if="updatedClock" class="topbar__updated">Обновлено в {{ updatedClock }}</p>
+
+      <button
+        type="button"
+        class="topbar__refresh"
+        aria-label="Обновить погоду"
+        :aria-busy="refreshing"
+        :disabled="refreshing"
+        @click="emit('refresh')"
+      >
+        <RotateCw
+          :size="14"
+          :stroke-width="1.5"
+          :class="{ 'topbar__spin': refreshing }"
+          aria-hidden="true"
+        />
+      </button>
+      <span class="visually-hidden" role="status">{{ refreshing ? 'Обновляем погоду' : '' }}</span>
+    </div>
   </header>
 </template>
 
@@ -57,6 +88,12 @@ const date = computed(() => formatCityDate(props.now, props.timeZone))
   background: var(--accent);
 }
 
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
 .topbar__time {
   display: flex;
   align-items: center;
@@ -72,11 +109,48 @@ const date = computed(() => formatCityDate(props.now, props.timeZone))
   color: var(--line);
 }
 
+.topbar__updated {
+  font-variant-numeric: tabular-nums;
+}
+
+.topbar__refresh {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px 0;
+  color: var(--muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.topbar__refresh:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.topbar__refresh:disabled {
+  cursor: progress;
+  color: var(--accent);
+}
+
+.topbar__spin {
+  animation: topbar-spin 900ms linear infinite;
+}
+
+@keyframes topbar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (max-width: 720px) {
   .topbar {
     align-items: flex-start;
     flex-direction: column;
     gap: var(--space-2);
+  }
+
+  .topbar__actions {
+    flex-wrap: wrap;
   }
 }
 </style>

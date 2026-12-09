@@ -28,6 +28,7 @@ export interface DailyWeather {
   sunrise: string[]
   sunset: string[]
   precipitation_probability_max: number[]
+  uv_index_max: number[]
 }
 
 export interface ForecastResponse {

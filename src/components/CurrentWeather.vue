@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import WeatherMetrics from '@/components/WeatherMetrics.vue'
 import WeatherOrb from '@/components/WeatherOrb.vue'
 import { formatTemperature, formatTemperatureSpeech } from '@/lib/format'
+import type { TodaySummary } from '@/lib/forecast-view'
 import { describeWeather } from '@/lib/weather-codes'
 import type { City } from '@/types/city'
 import type { CurrentWeather } from '@/types/forecast'
@@ -11,6 +12,7 @@ import type { CurrentWeather } from '@/types/forecast'
 const props = defineProps<{
   city: City
   current: CurrentWeather
+  today: TodaySummary
 }>()
 
 const condition = computed(() => describeWeather(props.current.weather_code))
@@ -22,6 +24,10 @@ const temperatureLabel = computed(
   () => `Текущая температура: ${formatTemperatureSpeech(props.current.temperature_2m)}`,
 )
 const feelsLike = computed(() => formatTemperature(props.current.apparent_temperature, true))
+const range = computed(
+  () =>
+    `Макс. ${formatTemperature(props.today.max, true)} · Мин. ${formatTemperature(props.today.min, true)}`,
+)
 </script>
 
 <template>
@@ -29,20 +35,23 @@ const feelsLike = computed(() => formatTemperature(props.current.apparent_temper
     <div class="current__hero">
       <div class="current__copy">
         <div class="current__meta">
-          <span>Воздух</span>
-          <span>2 м</span>
+          <span>{{ city.name }}</span>
+          <span>{{ city.country }}</span>
         </div>
 
-        <h1 class="current__temperature" :aria-label="temperatureLabel">{{ temperatureValue }}<span class="current__degree" aria-hidden="true">°</span></h1>
+        <h1 class="current__temperature" :aria-label="temperatureLabel">
+          {{ temperatureValue }}<span class="current__degree" aria-hidden="true">°</span>
+        </h1>
 
         <p class="current__condition">{{ condition.label }}</p>
         <p class="current__feels">Ощущается как {{ feelsLike }}</p>
+        <p class="current__range">{{ range }}</p>
       </div>
 
       <WeatherOrb :city="city" :weather-code="current.weather_code" :is-day="isDay" />
     </div>
 
-    <WeatherMetrics :current="current" />
+    <WeatherMetrics :current="current" :today="today" />
   </div>
 </template>
 
@@ -115,6 +124,14 @@ const feelsLike = computed(() => formatTemperature(props.current.apparent_temper
   color: var(--muted);
   font-size: 13px;
   letter-spacing: 0.01em;
+}
+
+.current__range {
+  margin-top: var(--space-3);
+  color: var(--ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
 }
 
 @keyframes current-in {

@@ -41,6 +41,7 @@ describe('fetchForecast', () => {
     expect(params.get('current')).toContain('temperature_2m')
     expect(params.get('hourly')).toContain('precipitation_probability')
     expect(params.get('daily')).toContain('temperature_2m_max')
+    expect(params.get('daily')).toContain('uv_index_max')
   })
 
   it('reports an HTTP failure', async () => {

@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { formatWindDirection } from '@/lib/format'
+import { formatLocalTime, formatWindDirection } from '@/lib/format'
+import type { TodaySummary } from '@/lib/forecast-view'
 import type { CurrentWeather } from '@/types/forecast'
 
 const props = defineProps<{
   current: CurrentWeather
+  today: TodaySummary
 }>()
 
 interface Metric {
   label: string
   value: string
-  unit: string
+  unit?: string
   note?: string
 }
 
@@ -33,9 +35,17 @@ const metrics = computed<Metric[]>(() => [
     unit: 'гПа',
   },
   {
-    label: 'Облачность',
-    value: String(Math.round(props.current.cloud_cover)),
-    unit: '%',
+    label: 'УФ-индекс',
+    value: String(Math.round(props.today.uvIndexMax)),
+    note: 'максимум за день',
+  },
+  {
+    label: 'Восход',
+    value: formatLocalTime(props.today.sunrise),
+  },
+  {
+    label: 'Закат',
+    value: formatLocalTime(props.today.sunset),
   },
 ])
 </script>
@@ -47,7 +57,7 @@ const metrics = computed<Metric[]>(() => [
         <dt class="details__label">{{ metric.label }}</dt>
         <dd class="details__value">
           <span>{{ metric.value }}</span>
-          <span class="details__unit">{{ metric.unit }}</span>
+          <span v-if="metric.unit" class="details__unit">{{ metric.unit }}</span>
           <span v-if="metric.note" class="details__note">{{ metric.note }}</span>
         </dd>
       </div>
@@ -63,16 +73,15 @@ const metrics = computed<Metric[]>(() => [
 
 .details__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
 }
 
 .details__item {
-  padding: var(--space-5) var(--space-5) var(--space-5) 0;
-}
-
-.details__item + .details__item {
-  padding-left: var(--space-5);
-  border-left: 1px solid var(--line);
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--bg);
 }
 
 .details__label {
@@ -88,6 +97,7 @@ const metrics = computed<Metric[]>(() => [
 .details__value {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 6px;
   font-family: var(--font-display);
   font-size: clamp(24px, 2.2vw, 34px);
@@ -117,16 +127,6 @@ const metrics = computed<Metric[]>(() => [
 @media (max-width: 720px) {
   .details__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .details__item:nth-child(3) {
-    padding-left: 0;
-    border-top: 1px solid var(--line);
-    border-left: 0;
-  }
-
-  .details__item:nth-child(4) {
-    border-top: 1px solid var(--line);
   }
 }
 </style>

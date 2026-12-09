@@ -2,15 +2,21 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
 import CurrentWeather from '@/components/CurrentWeather.vue'
+import { buildForecastView } from '@/lib/forecast-view'
 import { DEFAULT_CITY } from '@/stores/cities'
 import { forecastFixture } from '@/test/forecast-fixture'
 
 describe('CurrentWeather', () => {
-  function mountCurrentWeather() {
+  function mountCurrentWeather(
+    overrides: Partial<typeof forecastFixture.current> = {},
+  ) {
+    const view = buildForecastView(forecastFixture)
+
     return mount(CurrentWeather, {
       props: {
         city: DEFAULT_CITY,
-        current: forecastFixture.current,
+        current: { ...view.current, ...overrides },
+        today: view.today,
       },
     })
   }
@@ -23,24 +29,42 @@ describe('CurrentWeather', () => {
     expect(wrapper.get('.current__feels').text()).toBe('Ощущается как +20°')
   })
 
+  it('renders the day range from the daily summary', () => {
+    const wrapper = mountCurrentWeather()
+
+    expect(wrapper.get('.current__range').text()).toBe('Макс. +21° · Мин. +12°')
+  })
+
+  it('renders a negative temperature with a true minus sign', () => {
+    const wrapper = mountCurrentWeather({ temperature_2m: -5.2, apparent_temperature: -8.1 })
+
+    expect(wrapper.get('.current__temperature').text()).toBe('\u22125°')
+    expect(wrapper.get('.current__feels').text()).toBe('Ощущается как \u22128°')
+    expect(wrapper.get('h1').attributes('aria-label')).toBe(
+      'Текущая температура: минус 5 градусов',
+    )
+  })
+
   it('provides an accessible name for the big temperature', () => {
     const wrapper = mountCurrentWeather()
 
     expect(wrapper.get('h1').attributes('aria-label')).toBe('Текущая температура: 21 градус')
   })
 
-  it('renders the four current weather metrics', () => {
+  it('renders the current weather details and the daily summary', () => {
     const wrapper = mountCurrentWeather()
     const values = wrapper.findAll('.details__value').map((node) => node.text())
 
-    expect(values).toHaveLength(4)
+    expect(values).toHaveLength(6)
     expect(values[0]).toContain('12')
     expect(values[0]).toContain('км/ч')
     expect(values[0]).toContain('СВ')
     expect(values[1]).toContain('68')
     expect(values[2]).toContain('1012')
     expect(values[2]).toContain('гПа')
-    expect(values[3]).toContain('40')
+    expect(values[3]).toContain('3')
+    expect(values[4]).toContain('08:45')
+    expect(values[5]).toContain('16:55')
   })
 
   it('shows the city coordinates under the orb', () => {

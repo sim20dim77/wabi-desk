@@ -36,6 +36,7 @@ const DAILY_FIELDS = [
   'temperature_2m_min',
   'sunrise',
   'sunset',
+  'uv_index_max',
   'precipitation_probability_max',
 ].join(',')
 
@@ -62,6 +63,7 @@ const DAILY_NUMBER_FIELDS = [
   'weather_code',
   'temperature_2m_max',
   'temperature_2m_min',
+  'uv_index_max',
   'precipitation_probability_max',
 ] as const
 

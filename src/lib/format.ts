@@ -77,7 +77,21 @@ export function formatTimezoneOffset(date: Date, timeZone: string): string {
     .replace(/^UTC[+-]0$/, 'UTC')
 }
 
-export function formatObservationTime(localDateTime: string): string {
+export function formatLocalTime(localDateTime: string): string {
   const match = /T(\d{2}:\d{2})/.exec(localDateTime)
   return match?.[1] ?? localDateTime
+}
+
+export function formatLocalWeekday(localDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(localDate)
+  if (!match) return localDate
+
+  const utcDate = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])))
+  const formatted = new Intl.DateTimeFormat('ru-RU', {
+    weekday: 'short',
+    timeZone: 'UTC',
+  }).format(utcDate)
+  const label = formatted.replace('.', '')
+
+  return label.charAt(0).toUpperCase() + label.slice(1)
 }

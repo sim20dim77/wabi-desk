@@ -3,9 +3,13 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import AppSidebar from '@/components/AppSidebar.vue'
 import CurrentWeather from '@/components/CurrentWeather.vue'
+import DailyForecast from '@/components/DailyForecast.vue'
+import HourlyForecast from '@/components/HourlyForecast.vue'
+import StaleNotice from '@/components/StaleNotice.vue'
 import TopBar from '@/components/TopBar.vue'
 import WeatherStatus from '@/components/WeatherStatus.vue'
-import { formatObservationTime } from '@/lib/format'
+import { formatLocalTime } from '@/lib/format'
+import { buildForecastView } from '@/lib/forecast-view'
 import { useCitiesStore } from '@/stores/cities'
 import { useWeatherStore } from '@/stores/weather'
 
@@ -15,9 +19,9 @@ const weather = useWeatherStore()
 const now = ref(new Date())
 let clockTimer: number | undefined
 
-const observedTime = computed(() =>
-  weather.forecast ? formatObservationTime(weather.forecast.current.time) : null,
-)
+const view = computed(() => (weather.forecast ? buildForecastView(weather.forecast) : null))
+
+const observedTime = computed(() => (view.value ? formatLocalTime(view.value.current.time) : null))
 
 watch(
   () => cities.currentCity,
@@ -35,9 +39,10 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   if (clockTimer !== undefined) window.clearInterval(clockTimer)
+  weather.cancel()
 })
 
-function retry(): void {
+function reload(): void {
   void weather.load(cities.currentCity)
 }
 </script>
@@ -47,20 +52,31 @@ function retry(): void {
     <AppSidebar :city="cities.currentCity" :now="now" />
 
     <main class="main">
-      <TopBar :now="now" :time-zone="cities.currentCity.timezone" />
+      <TopBar
+        :now="now"
+        :time-zone="cities.currentCity.timezone"
+        :updated-at="weather.updatedAt"
+        :refreshing="weather.status === 'loading'"
+        @refresh="reload"
+      />
 
       <div class="main__content">
-        <CurrentWeather
-          v-if="weather.forecast"
-          :city="cities.currentCity"
-          :current="weather.forecast.current"
-        />
+        <template v-if="view">
+          <StaleNotice
+            v-if="weather.status === 'error'"
+            :message="weather.errorMessage"
+            @retry="reload"
+          />
+          <CurrentWeather :city="cities.currentCity" :current="view.current" :today="view.today" />
+          <HourlyForecast :items="view.hourly" />
+          <DailyForecast :days="view.daily" />
+        </template>
         <WeatherStatus
           v-else
           :status="weather.status === 'error' ? 'error' : 'loading'"
           :city-name="cities.currentCity.name"
           :message="weather.errorMessage"
-          @retry="retry"
+          @retry="reload"
         />
       </div>
 

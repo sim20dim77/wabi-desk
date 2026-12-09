@@ -1,8 +1,8 @@
 import type { ForecastResponse } from '@/types/forecast'
 
 const hourlyTime = Array.from(
-  { length: 24 },
-  (_, index) => `2026-12-08T${String(index).padStart(2, '0')}:00`,
+  { length: 48 },
+  (_, index) => `2026-12-${index < 24 ? '08' : '09'}T${String(index % 24).padStart(2, '0')}:00`,
 )
 
 const dailyTime = [
@@ -33,8 +33,8 @@ export const forecastFixture: ForecastResponse = {
     time: hourlyTime,
     temperature_2m: hourlyTime.map((_, index) => 18 + (index % 5)),
     weather_code: hourlyTime.map(() => 1),
-    precipitation_probability: hourlyTime.map((_, index) => index % 4 === 0 ? 10 : 0),
-    is_day: hourlyTime.map((_, index) => index >= 7 && index < 17 ? 1 : 0),
+    precipitation_probability: hourlyTime.map((_, index) => (index % 4 === 0 ? 10 : 0)),
+    is_day: hourlyTime.map((_, index) => (index % 24 >= 7 && index % 24 < 17 ? 1 : 0)),
     wind_speed_10m: hourlyTime.map(() => 11),
   },
   daily: {
@@ -44,6 +44,7 @@ export const forecastFixture: ForecastResponse = {
     temperature_2m_min: dailyTime.map((_, index) => 12 + index),
     sunrise: dailyTime.map(() => '2026-12-08T08:45'),
     sunset: dailyTime.map(() => '2026-12-08T16:55'),
+    uv_index_max: dailyTime.map(() => 2.6),
     precipitation_probability_max: dailyTime.map(() => 20),
   },
 }
