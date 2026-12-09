@@ -1,15 +1,16 @@
 import { defineStore } from 'pinia'
 import { ref, shallowRef } from 'vue'
 
-import { fetchForecast, ForecastError } from '@/api/forecast'
+import { fetchForecast } from '@/api/forecast'
+import { ApiError, type ApiErrorReason } from '@/api/http'
+import { citiesMatch } from '@/lib/cities'
 import { isAbortError } from '@/lib/errors'
-import { citiesMatch } from '@/stores/cities'
 import type { City } from '@/types/city'
 import type { ForecastResponse } from '@/types/forecast'
 
 export type WeatherStatus = 'idle' | 'loading' | 'success' | 'error'
 
-const ERROR_MESSAGES: Record<ForecastError['reason'], string> = {
+const ERROR_MESSAGES: Record<ApiErrorReason, string> = {
   network:
     'Не удалось связаться с сервисом погоды. Проверьте подключение к сети и попробуйте ещё раз.',
   http: 'Сервис погоды временно недоступен. Попробуйте ещё раз через минуту.',
@@ -57,7 +58,7 @@ export const useWeatherStore = defineStore('weather', () => {
       if (requestId !== activeRequest || isAbortError(error)) return
 
       errorMessage.value =
-        error instanceof ForecastError ? ERROR_MESSAGES[error.reason] : ERROR_MESSAGES.network
+        error instanceof ApiError ? ERROR_MESSAGES[error.reason] : ERROR_MESSAGES.network
       status.value = 'error'
     }
   }

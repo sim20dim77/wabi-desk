@@ -1,7 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { DEFAULT_CITY } from '@/stores/cities'
+import { DEFAULT_CITY } from '@/data/cities'
 import { useWeatherStore } from '@/stores/weather'
 import { forecastFixture } from '@/test/forecast-fixture'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RotateCw } from 'lucide-vue-next'
+import { RotateCw, Search } from 'lucide-vue-next'
 import { computed } from 'vue'
 
 import { formatCityClock, formatCityDate } from '@/lib/format'
@@ -13,6 +13,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   refresh: []
+  search: []
 }>()
 
 const clock = computed(() => formatCityClock(props.now, props.timeZone))
@@ -40,7 +41,16 @@ const updatedClock = computed(() =>
 
       <button
         type="button"
-        class="topbar__refresh"
+        class="topbar__icon"
+        aria-label="Найти город"
+        @click="emit('search')"
+      >
+        <Search :size="14" :stroke-width="1.5" aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        class="topbar__icon"
         aria-label="Обновить погоду"
         :aria-busy="refreshing"
         :disabled="refreshing"
@@ -113,7 +123,7 @@ const updatedClock = computed(() =>
   font-variant-numeric: tabular-nums;
 }
 
-.topbar__refresh {
+.topbar__icon {
   display: grid;
   place-items: center;
   width: 44px;
@@ -123,11 +133,11 @@ const updatedClock = computed(() =>
   transition: color var(--duration-fast) var(--ease-out);
 }
 
-.topbar__refresh:hover:not(:disabled) {
+.topbar__icon:hover:not(:disabled) {
   color: var(--ink);
 }
 
-.topbar__refresh:disabled {
+.topbar__icon:disabled {
   cursor: progress;
   color: var(--accent);
 }

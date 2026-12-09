@@ -3,7 +3,9 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { createApp, nextTick } from 'vue'
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { citiesMatch, DEFAULT_CITY, useCitiesStore } from '@/stores/cities'
+import { DEFAULT_CITY } from '@/data/cities'
+import { citiesMatch } from '@/lib/cities'
+import { useCitiesStore } from '@/stores/cities'
 
 describe('cities store', () => {
   beforeEach(() => {

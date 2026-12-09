@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, MapPin } from 'lucide-vue-next'
+import { ArrowUpRight, MapPin, Search } from 'lucide-vue-next'
 import { computed } from 'vue'
 
 import { formatTimezoneOffset } from '@/lib/format'
@@ -8,6 +8,10 @@ import type { City } from '@/types/city'
 const props = defineProps<{
   city: City
   now: Date
+}>()
+
+const emit = defineEmits<{
+  search: []
 }>()
 
 const region = computed(() =>
@@ -76,6 +80,11 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
         <p class="empty__hint">Сохранённые города появятся здесь.</p>
       </section>
     </div>
+
+    <button type="button" class="sidebar__search" @click="emit('search')">
+      <Search :size="14" :stroke-width="1.5" aria-hidden="true" />
+      <span>Найти город</span>
+    </button>
 
     <footer class="sidebar__footer">
       <a
@@ -235,12 +244,32 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
   line-height: 1.5;
 }
 
+.sidebar__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.sidebar__search:hover {
+  color: var(--accent);
+}
+
 .sidebar__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-top: auto;
+  margin-top: var(--space-5);
   padding-top: var(--space-4);
   border-top: 1px solid var(--line);
   color: var(--muted);

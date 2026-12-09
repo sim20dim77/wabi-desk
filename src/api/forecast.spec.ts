@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { fetchForecast, ForecastError } from '@/api/forecast'
-import { DEFAULT_CITY } from '@/stores/cities'
+import { fetchForecast } from '@/api/forecast'
+import { ApiError } from '@/api/http'
+import { DEFAULT_CITY } from '@/data/cities'
 import { forecastFixture } from '@/test/forecast-fixture'
 
 function stubFetch(): ReturnType<typeof vi.fn<typeof fetch>> {
@@ -49,7 +50,7 @@ describe('fetchForecast', () => {
     fetchMock.mockResolvedValue(new Response('', { status: 503 }))
 
     await expect(fetchForecast(DEFAULT_CITY)).rejects.toMatchObject({
-      name: ForecastError.name,
+      name: ApiError.name,
       reason: 'http',
     })
   })
@@ -59,7 +60,7 @@ describe('fetchForecast', () => {
     fetchMock.mockRejectedValue(new TypeError('Failed to fetch'))
 
     await expect(fetchForecast(DEFAULT_CITY)).rejects.toMatchObject({
-      name: ForecastError.name,
+      name: ApiError.name,
       reason: 'network',
     })
   })
@@ -74,7 +75,7 @@ describe('fetchForecast', () => {
     )
 
     await expect(fetchForecast(DEFAULT_CITY)).rejects.toMatchObject({
-      name: ForecastError.name,
+      name: ApiError.name,
       reason: 'invalid-response',
     })
   })

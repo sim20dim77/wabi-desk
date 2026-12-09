@@ -1,3 +1,5 @@
+import { ApiError, fetchJson } from '@/api/http'
+import { isRecord } from '@/lib/guards'
 import type { City } from '@/types/city'
 import type {
   CurrentWeather,
@@ -5,8 +7,6 @@ import type {
   ForecastResponse,
   HourlyWeather,
 } from '@/types/forecast'
-
-import { isAbortError } from '@/lib/errors'
 
 const FORECAST_ENDPOINT = 'https://api.open-meteo.com/v1/forecast'
 
@@ -66,22 +66,6 @@ const DAILY_NUMBER_FIELDS = [
   'uv_index_max',
   'precipitation_probability_max',
 ] as const
-
-export type ForecastErrorReason = 'network' | 'http' | 'invalid-response'
-
-export class ForecastError extends Error {
-  readonly reason: ForecastErrorReason
-
-  constructor(reason: ForecastErrorReason) {
-    super(`Forecast request failed: ${reason}`)
-    this.name = 'ForecastError'
-    this.reason = reason
-  }
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
-}
 
 function isNumberArray(value: unknown): value is number[] {
   return Array.isArray(value) && value.every((item) => typeof item === 'number')
@@ -147,27 +131,9 @@ export async function fetchForecast(city: City, signal?: AbortSignal): Promise<F
     precipitation_unit: 'mm',
   })
 
-  let response: Response
+  const payload = await fetchJson(`${FORECAST_ENDPOINT}?${params.toString()}`, signal)
 
-  try {
-    response = await fetch(`${FORECAST_ENDPOINT}?${params.toString()}`, { signal })
-  } catch (error) {
-    if (isAbortError(error)) throw error
-    throw new ForecastError('network')
-  }
-
-  if (!response.ok) throw new ForecastError('http')
-
-  let payload: unknown
-
-  try {
-    payload = await response.json()
-  } catch (error) {
-    if (isAbortError(error)) throw error
-    throw new ForecastError('invalid-response')
-  }
-
-  if (!isForecastResponse(payload)) throw new ForecastError('invalid-response')
+  if (!isForecastResponse(payload)) throw new ApiError('invalid-response')
 
   return payload
 }

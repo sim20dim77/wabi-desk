@@ -5,6 +5,7 @@ import AppSidebar from '@/components/AppSidebar.vue'
 import CurrentWeather from '@/components/CurrentWeather.vue'
 import DailyForecast from '@/components/DailyForecast.vue'
 import HourlyForecast from '@/components/HourlyForecast.vue'
+import SearchOverlay from '@/components/SearchOverlay.vue'
 import StaleNotice from '@/components/StaleNotice.vue'
 import TopBar from '@/components/TopBar.vue'
 import WeatherStatus from '@/components/WeatherStatus.vue'
@@ -12,11 +13,13 @@ import { formatLocalTime } from '@/lib/format'
 import { buildForecastView } from '@/lib/forecast-view'
 import { useCitiesStore } from '@/stores/cities'
 import { useWeatherStore } from '@/stores/weather'
+import type { City } from '@/types/city'
 
 const cities = useCitiesStore()
 const weather = useWeatherStore()
 
 const now = ref(new Date())
+const searchOpen = ref(false)
 let clockTimer: number | undefined
 
 const view = computed(() => (weather.forecast ? buildForecastView(weather.forecast) : null))
@@ -45,11 +48,16 @@ onBeforeUnmount(() => {
 function reload(): void {
   void weather.load(cities.currentCity)
 }
+
+function chooseCity(city: City): void {
+  cities.setCurrentCity(city)
+  searchOpen.value = false
+}
 </script>
 
 <template>
   <div class="app">
-    <AppSidebar :city="cities.currentCity" :now="now" />
+    <AppSidebar :city="cities.currentCity" :now="now" @search="searchOpen = true" />
 
     <main class="main">
       <TopBar
@@ -58,6 +66,7 @@ function reload(): void {
         :updated-at="weather.updatedAt"
         :refreshing="weather.status === 'loading'"
         @refresh="reload"
+        @search="searchOpen = true"
       />
 
       <div class="main__content">
@@ -86,6 +95,8 @@ function reload(): void {
         <span>ATLAS / 01</span>
       </footer>
     </main>
+
+    <SearchOverlay :open="searchOpen" @close="searchOpen = false" @select="chooseCity" />
   </div>
 </template>
 

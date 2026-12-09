@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import CurrentWeather from '@/components/CurrentWeather.vue'
 import { buildForecastView } from '@/lib/forecast-view'
-import { DEFAULT_CITY } from '@/stores/cities'
+import { DEFAULT_CITY } from '@/data/cities'
 import { forecastFixture } from '@/test/forecast-fixture'
 
 describe('CurrentWeather', () => {

@@ -1,23 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
+import { DEFAULT_CITY } from '@/data/cities'
+import { citiesMatch } from '@/lib/cities'
 import type { City } from '@/types/city'
-
-export const DEFAULT_CITY: City = {
-  id: 524901,
-  name: 'Москва',
-  country: 'Россия',
-  latitude: 55.7558,
-  longitude: 37.6173,
-  timezone: 'Europe/Moscow',
-}
-
-export function citiesMatch(first: City, second: City): boolean {
-  return (
-    first.latitude.toFixed(2) === second.latitude.toFixed(2) &&
-    first.longitude.toFixed(2) === second.longitude.toFixed(2)
-  )
-}
 
 export const useCitiesStore = defineStore(
   'cities',
