@@ -1,18 +1,30 @@
 <script setup lang="ts">
-import { ArrowUpRight, MapPin, Search } from 'lucide-vue-next'
+import { ArrowUpRight, MapPin, Search, X } from 'lucide-vue-next'
 import { computed } from 'vue'
 
+import { citiesMatch } from '@/lib/cities'
 import { formatTimezoneOffset } from '@/lib/format'
 import type { City } from '@/types/city'
 
 const props = defineProps<{
   city: City
   now: Date
+  favorites: City[]
 }>()
 
 const emit = defineEmits<{
   search: []
+  select: [city: City]
+  remove: [city: City]
 }>()
+
+function isActive(favorite: City): boolean {
+  return citiesMatch(favorite, props.city)
+}
+
+function favoriteIndex(index: number): string {
+  return String(index + 1).padStart(2, '0')
+}
 
 const region = computed(() =>
   props.city.admin1 && props.city.admin1 !== props.city.name ? props.city.admin1 : null,
@@ -76,8 +88,33 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
           <h2 id="favorites-heading" class="section__title">Избранное</h2>
         </div>
 
-        <p class="empty__title">Пока пусто</p>
-        <p class="empty__hint">Сохранённые города появятся здесь.</p>
+        <ul v-if="favorites.length > 0" class="favorites">
+          <li v-for="(favorite, index) in favorites" :key="favorite.id" class="favorites__item">
+            <button
+              type="button"
+              class="favorites__select"
+              :aria-current="isActive(favorite) ? 'true' : undefined"
+              @click="emit('select', favorite)"
+            >
+              <span class="favorites__index">{{ favoriteIndex(index) }}</span>
+              <span class="favorites__name">{{ favorite.name }}</span>
+            </button>
+            <button
+              type="button"
+              class="favorites__remove"
+              :aria-label="`Удалить из избранного: ${favorite.name}`"
+              @click="emit('remove', favorite)"
+            >
+              <X :size="14" :stroke-width="1.5" aria-hidden="true" />
+            </button>
+          </li>
+        </ul>
+
+        <div v-else>
+          <p class="empty__title">Пока пусто</p>
+          <p class="empty__hint">Сохранённые города появятся здесь.</p>
+          <button type="button" class="empty__action" @click="emit('search')">Найти город</button>
+        </div>
       </section>
     </div>
 
@@ -242,6 +279,97 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
   color: var(--muted);
   font-size: 11px;
   line-height: 1.5;
+}
+
+.favorites {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favorites__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.favorites__select {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) 0;
+  text-align: left;
+}
+
+.favorites__index {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.favorites__name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.favorites__select:hover .favorites__name {
+  color: var(--accent);
+}
+
+.favorites__select[aria-current='true'] .favorites__index {
+  color: var(--accent);
+}
+
+.favorites__select[aria-current='true'] .favorites__name::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+.favorites__remove {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px -10px 0;
+  color: var(--muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.favorites__remove:hover {
+  color: var(--accent);
+}
+
+.empty__action {
+  margin-top: var(--space-4);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.empty__action:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .sidebar__search {

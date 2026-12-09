@@ -82,4 +82,79 @@ describe('cities store', () => {
       'favorites',
     ])
   })
+
+  it('toggles a favorite on and off', () => {
+    const store = useCitiesStore()
+    const city = { ...DEFAULT_CITY, id: 30, name: 'Казань', latitude: 55.7963, longitude: 49.1088 }
+
+    store.toggleFavorite(city)
+    expect(store.isFavorite(city)).toBe(true)
+
+    store.toggleFavorite(city)
+    expect(store.favorites).toEqual([])
+  })
+
+  it('keeps the current city object when the same place is selected again', () => {
+    const store = useCitiesStore()
+
+    store.setCurrentCity({ ...DEFAULT_CITY, name: 'Moscow', latitude: 55.756, longitude: 37.617 })
+
+    expect(store.currentCity.name).toBe('Москва')
+  })
+
+  describe('after a reload', () => {
+    const TOKYO = {
+      ...DEFAULT_CITY,
+      id: 1850147,
+      name: 'Токио',
+      country: 'Япония',
+      latitude: 35.6895,
+      longitude: 139.6917,
+      timezone: 'Asia/Tokyo',
+    }
+
+    function reloadCitiesStore() {
+      const pinia = createPinia()
+      pinia.use(piniaPluginPersistedstate)
+      createApp({ render: () => null }).use(pinia)
+      setActivePinia(pinia)
+      return useCitiesStore()
+    }
+
+    it('restores the selected city and favorites', async () => {
+      const store = useCitiesStore()
+      store.setCurrentCity(TOKYO)
+      store.addFavorite(TOKYO)
+      await nextTick()
+
+      const restored = reloadCitiesStore()
+
+      expect(restored.currentCity.name).toBe('Токио')
+      expect(restored.favorites.map((city) => city.name)).toEqual(['Токио'])
+    })
+
+    it('keeps a removed favorite removed', async () => {
+      const store = useCitiesStore()
+      store.addFavorite(TOKYO)
+      store.removeFavorite(TOKYO)
+      await nextTick()
+
+      const restored = reloadCitiesStore()
+
+      expect(restored.favorites).toEqual([])
+    })
+
+    it('falls back to Moscow and no favorites when storage is cleared', async () => {
+      const store = useCitiesStore()
+      store.setCurrentCity(TOKYO)
+      store.addFavorite(TOKYO)
+      await nextTick()
+
+      localStorage.clear()
+      const restored = reloadCitiesStore()
+
+      expect(restored.currentCity).toEqual(DEFAULT_CITY)
+      expect(restored.favorites).toEqual([])
+    })
+  })
 })

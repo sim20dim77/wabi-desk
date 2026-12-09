@@ -2,17 +2,21 @@
 import { X } from 'lucide-vue-next'
 import { computed, ref, watch } from 'vue'
 
+import FavoriteButton from '@/components/FavoriteButton.vue'
 import { useCitySearch } from '@/composables/useCitySearch'
 import { formatCoordinates } from '@/lib/format'
+import { isFavoriteCity } from '@/lib/cities'
 import type { City } from '@/types/city'
 
 const props = defineProps<{
   open: boolean
+  favorites: City[]
 }>()
 
 const emit = defineEmits<{
   close: []
   select: [city: City]
+  toggleFavorite: [city: City]
 }>()
 
 const { query, results, status, error, isPopular, retry, reset } = useCitySearch()
@@ -57,6 +61,10 @@ function onBackdropClick(event: MouseEvent): void {
 function retrySearch(): void {
   retry()
   input.value?.focus()
+}
+
+function isFavorite(city: City): boolean {
+  return isFavoriteCity(props.favorites, city)
 }
 
 function placeLabel(city: City): string {
@@ -127,7 +135,7 @@ function placeLabel(city: City): string {
         </div>
 
         <ul v-else class="search__list">
-          <li v-for="city in results" :key="city.id">
+          <li v-for="city in results" :key="city.id" class="search__row">
             <button type="button" class="search__result" @click="emit('select', city)">
               <span class="search__name">{{ city.name }}</span>
               <span class="search__place">{{ placeLabel(city) }}</span>
@@ -135,6 +143,11 @@ function placeLabel(city: City): string {
                 {{ formatCoordinates(city.latitude, city.longitude) }}
               </span>
             </button>
+            <FavoriteButton
+              :pressed="isFavorite(city)"
+              :city-name="city.name"
+              @toggle="emit('toggleFavorite', city)"
+            />
           </li>
         </ul>
       </section>
@@ -275,14 +288,21 @@ function placeLabel(city: City): string {
   list-style: none;
 }
 
+.search__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
 .search__result {
   display: grid;
+  flex: 1;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 4px var(--space-4);
-  width: 100%;
+  min-width: 0;
   padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--line);
   text-align: left;
 }
 

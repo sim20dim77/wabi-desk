@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
 import { DEFAULT_CITY } from '@/data/cities'
-import { citiesMatch } from '@/lib/cities'
+import { citiesMatch, isFavoriteCity } from '@/lib/cities'
 import type { City } from '@/types/city'
 
 export const useCitiesStore = defineStore(
@@ -12,10 +12,11 @@ export const useCitiesStore = defineStore(
     const favorites = ref<City[]>([])
 
     function isFavorite(city: City): boolean {
-      return favorites.value.some((favorite) => citiesMatch(favorite, city))
+      return isFavoriteCity(favorites.value, city)
     }
 
     function setCurrentCity(city: City): void {
+      if (citiesMatch(currentCity.value, city)) return
       currentCity.value = city
     }
 
@@ -27,6 +28,11 @@ export const useCitiesStore = defineStore(
       favorites.value = favorites.value.filter((favorite) => !citiesMatch(favorite, city))
     }
 
+    function toggleFavorite(city: City): void {
+      if (isFavorite(city)) removeFavorite(city)
+      else addFavorite(city)
+    }
+
     return {
       currentCity,
       favorites,
@@ -34,6 +40,7 @@ export const useCitiesStore = defineStore(
       setCurrentCity,
       addFavorite,
       removeFavorite,
+      toggleFavorite,
     }
   },
   {

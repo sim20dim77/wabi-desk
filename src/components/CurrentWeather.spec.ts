@@ -17,6 +17,7 @@ describe('CurrentWeather', () => {
         city: DEFAULT_CITY,
         current: { ...view.current, ...overrides },
         today: view.today,
+        favorite: false,
       },
     })
   }
@@ -65,6 +66,35 @@ describe('CurrentWeather', () => {
     expect(values[3]).toContain('3')
     expect(values[4]).toContain('08:45')
     expect(values[5]).toContain('16:55')
+  })
+
+  it('shows the favorite toggle with its pressed state', () => {
+    const wrapper = mountCurrentWeather()
+    const toggle = wrapper.get('.favorite')
+
+    expect(toggle.attributes('aria-label')).toBe('Избранное: Москва')
+    expect(toggle.attributes('aria-pressed')).toBe('false')
+  })
+
+  it('emits toggleFavorite when the favorite toggle is pressed', async () => {
+    const wrapper = mountCurrentWeather()
+
+    await wrapper.get('.favorite').trigger('click')
+
+    expect(wrapper.emitted('toggleFavorite')).toHaveLength(1)
+  })
+
+  it('marks the favorite toggle as pressed for a saved city', () => {
+    const wrapper = mount(CurrentWeather, {
+      props: {
+        city: DEFAULT_CITY,
+        current: forecastFixture.current,
+        today: buildForecastView(forecastFixture).today,
+        favorite: true,
+      },
+    })
+
+    expect(wrapper.get('.favorite').attributes('aria-pressed')).toBe('true')
   })
 
   it('shows the city coordinates under the orb', () => {

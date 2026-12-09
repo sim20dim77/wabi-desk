@@ -57,7 +57,14 @@ function chooseCity(city: City): void {
 
 <template>
   <div class="app">
-    <AppSidebar :city="cities.currentCity" :now="now" @search="searchOpen = true" />
+    <AppSidebar
+      :city="cities.currentCity"
+      :now="now"
+      :favorites="cities.favorites"
+      @search="searchOpen = true"
+      @select="cities.setCurrentCity"
+      @remove="cities.removeFavorite"
+    />
 
     <main class="main">
       <TopBar
@@ -76,7 +83,13 @@ function chooseCity(city: City): void {
             :message="weather.errorMessage"
             @retry="reload"
           />
-          <CurrentWeather :city="cities.currentCity" :current="view.current" :today="view.today" />
+          <CurrentWeather
+            :city="cities.currentCity"
+            :current="view.current"
+            :today="view.today"
+            :favorite="cities.isFavorite(cities.currentCity)"
+            @toggle-favorite="cities.toggleFavorite(cities.currentCity)"
+          />
           <HourlyForecast :items="view.hourly" />
           <DailyForecast :days="view.daily" />
         </template>
@@ -96,7 +109,13 @@ function chooseCity(city: City): void {
       </footer>
     </main>
 
-    <SearchOverlay :open="searchOpen" @close="searchOpen = false" @select="chooseCity" />
+    <SearchOverlay
+      :open="searchOpen"
+      :favorites="cities.favorites"
+      @close="searchOpen = false"
+      @select="chooseCity"
+      @toggle-favorite="cities.toggleFavorite"
+    />
   </div>
 </template>
 

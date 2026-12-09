@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+import FavoriteButton from '@/components/FavoriteButton.vue'
 import WeatherMetrics from '@/components/WeatherMetrics.vue'
 import WeatherOrb from '@/components/WeatherOrb.vue'
 import { formatTemperature, formatTemperatureSpeech } from '@/lib/format'
@@ -13,6 +14,11 @@ const props = defineProps<{
   city: City
   current: CurrentWeather
   today: TodaySummary
+  favorite: boolean
+}>()
+
+const emit = defineEmits<{
+  toggleFavorite: []
 }>()
 
 const condition = computed(() => describeWeather(props.current.weather_code))
@@ -35,7 +41,14 @@ const range = computed(
     <div class="current__hero">
       <div class="current__copy">
         <div class="current__meta">
-          <span>{{ city.name }}</span>
+          <span class="current__name">
+            {{ city.name }}
+            <FavoriteButton
+              :pressed="favorite"
+              :city-name="city.name"
+              @toggle="emit('toggleFavorite')"
+            />
+          </span>
           <span>{{ city.country }}</span>
         </div>
 
@@ -89,6 +102,12 @@ const range = computed(
   letter-spacing: 0.16em;
   line-height: 1.2;
   text-transform: uppercase;
+}
+
+.current__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .current__temperature {
