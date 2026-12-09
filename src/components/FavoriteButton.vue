@@ -26,6 +26,8 @@ const emit = defineEmits<{
 
 <style scoped>
 .favorite {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 44px;

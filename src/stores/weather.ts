@@ -8,7 +8,7 @@ import { isAbortError } from '@/lib/errors'
 import type { City } from '@/types/city'
 import type { ForecastResponse } from '@/types/forecast'
 
-export type WeatherStatus = 'idle' | 'loading' | 'success' | 'error'
+type WeatherStatus = 'idle' | 'loading' | 'success' | 'error'
 
 const ERROR_MESSAGES: Record<ApiErrorReason, string> = {
   network:

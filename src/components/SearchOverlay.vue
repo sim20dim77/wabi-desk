@@ -204,6 +204,8 @@ function placeLabel(city: City): string {
 }
 
 .search__close {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 44px;
@@ -261,6 +263,11 @@ function placeLabel(city: City): string {
 
 .search__input::placeholder {
   color: var(--muted);
+}
+
+.search__input:focus-visible {
+  outline: none;
+  border-bottom: 2px solid var(--accent);
 }
 
 .search__hint {

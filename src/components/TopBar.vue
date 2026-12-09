@@ -124,6 +124,8 @@ const updatedClock = computed(() =>
 }
 
 .topbar__icon {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 44px;

@@ -6,9 +6,9 @@ import { isAbortError } from '@/lib/errors'
 import type { City } from '@/types/city'
 
 export const SEARCH_DEBOUNCE_MS = 350
-export const MIN_QUERY_LENGTH = 2
+const MIN_QUERY_LENGTH = 2
 
-export type CitySearchStatus = 'idle' | 'loading' | 'success' | 'error'
+type CitySearchStatus = 'idle' | 'loading' | 'success' | 'error'
 
 export function useCitySearch() {
   const query = ref('')

@@ -25,7 +25,7 @@ export interface TodaySummary {
   sunset: string
 }
 
-export interface ForecastView {
+interface ForecastView {
   current: CurrentWeather
   today: TodaySummary
   hourly: HourlyPoint[]
