@@ -6,8 +6,7 @@ defineProps<{
   isDay: boolean
 }>()
 
-const cloudPath =
-  'M16 43h27a8.5 8.5 0 0 0 .8-16.96A13.5 13.5 0 0 0 17.5 28.6 7.5 7.5 0 0 0 16 43Z'
+const cloudPath = 'M16 43h27a8.5 8.5 0 0 0 .8-16.96A13.5 13.5 0 0 0 17.5 28.6 7.5 7.5 0 0 0 16 43Z'
 
 const rainDrops = [22, 32, 42]
 const snowFlakes = [22, 32, 42]
@@ -84,14 +83,7 @@ const snowFlakes = [22, 32, 42]
 
     <template v-else-if="kind === 'rain'">
       <path :d="cloudPath" />
-      <line
-        v-for="x in rainDrops"
-        :key="x"
-        :x1="x + 1"
-        y1="48"
-        :x2="x - 1"
-        y2="54"
-      />
+      <line v-for="x in rainDrops" :key="x" :x1="x + 1" y1="48" :x2="x - 1" y2="54" />
     </template>
 
     <template v-else-if="kind === 'snow'">

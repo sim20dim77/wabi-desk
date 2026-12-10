@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  buildForecastView,
-  selectDailyRows,
-  selectHourlyWindow,
-} from '@/lib/forecast-view'
+import { buildForecastView, selectDailyRows, selectHourlyWindow } from '@/lib/forecast-view'
 import { forecastFixture } from '@/test/forecast-fixture'
 
 describe('selectHourlyWindow', () => {

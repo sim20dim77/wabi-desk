@@ -7,9 +7,7 @@ import { DEFAULT_CITY } from '@/data/cities'
 import { forecastFixture } from '@/test/forecast-fixture'
 
 describe('CurrentWeather', () => {
-  function mountCurrentWeather(
-    overrides: Partial<typeof forecastFixture.current> = {},
-  ) {
+  function mountCurrentWeather(overrides: Partial<typeof forecastFixture.current> = {}) {
     const view = buildForecastView(forecastFixture)
 
     return mount(CurrentWeather, {
@@ -41,9 +39,7 @@ describe('CurrentWeather', () => {
 
     expect(wrapper.get('.current__temperature').text()).toBe('\u22125°')
     expect(wrapper.get('.current__feels').text()).toBe('Ощущается как \u22128°')
-    expect(wrapper.get('h1').attributes('aria-label')).toBe(
-      'Текущая температура: минус 5 градусов',
-    )
+    expect(wrapper.get('h1').attributes('aria-label')).toBe('Текущая температура: минус 5 градусов')
   })
 
   it('provides an accessible name for the big temperature', () => {

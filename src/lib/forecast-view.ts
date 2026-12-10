@@ -1,4 +1,9 @@
-import type { CurrentWeather, DailyWeather, ForecastResponse, HourlyWeather } from '@/types/forecast'
+import type {
+  CurrentWeather,
+  DailyWeather,
+  ForecastResponse,
+  HourlyWeather,
+} from '@/types/forecast'
 
 export interface HourlyPoint {
   time: string

@@ -14,9 +14,7 @@ describe('WeatherStatus', () => {
     })
 
     expect(wrapper.attributes('role')).toBe('alert')
-    expect(wrapper.get('.status__message').text()).toBe(
-      'Не удалось связаться с сервисом погоды.',
-    )
+    expect(wrapper.get('.status__message').text()).toBe('Не удалось связаться с сервисом погоды.')
 
     await wrapper.get('button').trigger('click')
 

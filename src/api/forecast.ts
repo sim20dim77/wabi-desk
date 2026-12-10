@@ -117,9 +117,7 @@ function isForecastResponse(value: unknown): value is ForecastResponse {
   if (!isRecord(value) || typeof value.timezone !== 'string') return false
 
   return (
-    isCurrentWeather(value.current) &&
-    isHourlyWeather(value.hourly) &&
-    isDailyWeather(value.daily)
+    isCurrentWeather(value.current) && isHourlyWeather(value.hourly) && isDailyWeather(value.daily)
   )
 }
 

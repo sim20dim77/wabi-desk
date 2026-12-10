@@ -126,12 +126,7 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
     </button>
 
     <footer class="sidebar__footer">
-      <a
-        class="source-link"
-        href="https://open-meteo.com"
-        target="_blank"
-        rel="noreferrer"
-      >
+      <a class="source-link" href="https://open-meteo.com" target="_blank" rel="noreferrer">
         <span>Open-Meteo</span>
         <ArrowUpRight :size="12" :stroke-width="1.5" aria-hidden="true" />
       </a>

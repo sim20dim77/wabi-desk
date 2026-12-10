@@ -20,7 +20,12 @@ const emit = defineEmits<{
     :aria-label="`Избранное: ${cityName}`"
     @click="emit('toggle')"
   >
-    <Star :size="16" :stroke-width="1.4" :fill="pressed ? 'currentColor' : 'none'" aria-hidden="true" />
+    <Star
+      :size="16"
+      :stroke-width="1.4"
+      :fill="pressed ? 'currentColor' : 'none'"
+      aria-hidden="true"
+    />
   </button>
 </template>
 

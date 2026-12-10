@@ -24,9 +24,7 @@ const { query, results, status, error, isPopular, retry, reset } = useCitySearch
 const dialog = ref<HTMLDialogElement | null>(null)
 const input = ref<HTMLInputElement | null>(null)
 
-const hint = computed(() =>
-  query.value.trim().length === 1 ? 'Введите минимум 2 символа' : '',
-)
+const hint = computed(() => (query.value.trim().length === 1 ? 'Введите минимум 2 символа' : ''))
 
 const liveMessage = computed(() => {
   if (isPopular.value) return ''

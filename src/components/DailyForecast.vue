@@ -20,7 +20,8 @@ defineProps<{
           <WeatherGlyph :kind="describeWeather(day.weatherCode).kind" :is-day="true" />
         </svg>
         <span class="daily__precip">
-          <span class="visually-hidden">Вероятность осадков </span>{{ day.precipitationProbability }}%
+          <span class="visually-hidden">Вероятность осадков </span
+          >{{ day.precipitationProbability }}%
         </span>
         <span class="daily__min">{{ formatTemperature(day.min, true) }}</span>
         <span class="daily__track" aria-hidden="true">

@@ -26,10 +26,11 @@
 - Иконки `lucide-vue-next`, погодные глифы — собственные SVG
 - Vitest и Vue Test Utils для модульных и компонентных тестов
 - Playwright для E2E-тестов с моками Open-Meteo
+- ESLint и Prettier для проверки и единообразного форматирования кода
 
 ## Быстрый старт
 
-Нужен Node.js 22.22 или новее (либо 24.15 и выше).
+Нужен Node.js 22.9 или новее.
 
 ```sh
 npm install
@@ -46,16 +47,19 @@ npx playwright install chromium
 
 ## Команды
 
-| Команда | Что делает |
-| --- | --- |
-| `npm run dev` | Запускает Vite в режиме разработки |
-| `npm run build` | Проверяет типы и собирает production-сборку в `dist/` |
-| `npm run preview` | Показывает собранную версию |
-| `npm run typecheck` | Запускает `vue-tsc --noEmit` для Vue и TypeScript |
-| `npm run lint` | Запускает ESLint без предупреждений |
-| `npm run test` | Запускает модульные и компонентные тесты Vitest один раз |
-| `npm run test:watch` | Запускает Vitest в watch-режиме |
-| `npm run test:e2e` | Собирает приложение, поднимает `preview` на порту 4173 и запускает Playwright |
+| Команда                | Что делает                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| `npm run dev`          | Запускает Vite в режиме разработки                                            |
+| `npm run build`        | Проверяет типы и собирает production-сборку в `dist/`                         |
+| `npm run preview`      | Показывает собранную версию                                                   |
+| `npm run typecheck`    | Запускает `vue-tsc --noEmit` для Vue и TypeScript                             |
+| `npm run lint`         | Запускает ESLint без предупреждений                                           |
+| `npm run lint:fix`     | Исправляет автоисправимые замечания ESLint                                    |
+| `npm run format`       | Форматирует файлы проекта Prettier                                            |
+| `npm run format:check` | Проверяет форматирование без изменений                                        |
+| `npm run test`         | Запускает модульные и компонентные тесты Vitest один раз                      |
+| `npm run test:watch`   | Запускает Vitest в watch-режиме                                               |
+| `npm run test:e2e`     | Собирает приложение, поднимает `preview` на порту 4173 и запускает Playwright |
 
 ## Структура
 

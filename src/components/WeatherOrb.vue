@@ -37,7 +37,9 @@ const coordinates = computed(() => formatCoordinates(props.city.latitude, props.
 
       <g class="orb__ticks">
         <path d="M260 0v12M260 508v12M0 260h12M508 260h12" />
-        <path d="m42 42 7 7m-7 0 7-7M471 42l7 7m-7 0 7-7M42 471l7 7m-7 0 7-7M471 471l7 7m-7 0 7-7" />
+        <path
+          d="m42 42 7 7m-7 0 7-7M471 42l7 7m-7 0 7-7M42 471l7 7m-7 0 7-7M471 471l7 7m-7 0 7-7"
+        />
       </g>
 
       <circle class="orb__disc" cx="260" cy="260" r="132" />

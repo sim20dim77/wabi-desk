@@ -39,12 +39,7 @@ const updatedClock = computed(() =>
 
       <p v-if="updatedClock" class="topbar__updated">Обновлено в {{ updatedClock }}</p>
 
-      <button
-        type="button"
-        class="topbar__icon"
-        aria-label="Найти город"
-        @click="emit('search')"
-      >
+      <button type="button" class="topbar__icon" aria-label="Найти город" @click="emit('search')">
         <Search :size="14" :stroke-width="1.5" aria-hidden="true" />
       </button>
 
@@ -59,7 +54,7 @@ const updatedClock = computed(() =>
         <RotateCw
           :size="14"
           :stroke-width="1.5"
-          :class="{ 'topbar__spin': refreshing }"
+          :class="{ topbar__spin: refreshing }"
           aria-hidden="true"
         />
       </button>

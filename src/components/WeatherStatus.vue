@@ -43,7 +43,12 @@ const emit = defineEmits<{
       }}
     </p>
 
-    <button v-if="props.status === 'error'" class="status__retry" type="button" @click="emit('retry')">
+    <button
+      v-if="props.status === 'error'"
+      class="status__retry"
+      type="button"
+      @click="emit('retry')"
+    >
       <RotateCw :size="14" :stroke-width="1.6" aria-hidden="true" />
       Повторить
     </button>

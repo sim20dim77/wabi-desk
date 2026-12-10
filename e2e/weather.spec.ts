@@ -169,7 +169,9 @@ test.describe('ATLAS weather', () => {
 
     await page.goto('/')
 
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Не удалось загрузить погоду')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      'Не удалось загрузить погоду',
+    )
     await expect(page.getByText('Сервис погоды временно недоступен')).toBeVisible()
 
     failing = false

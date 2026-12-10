@@ -35,7 +35,13 @@ describe('cities store', () => {
   it('deduplicates favorites by rounded coordinates, not by name', () => {
     const store = useCitiesStore()
     const first = { ...DEFAULT_CITY, id: 1, name: 'Москва' }
-    const samePlace = { ...DEFAULT_CITY, id: 2, name: 'Moscow', latitude: 55.756, longitude: 37.617 }
+    const samePlace = {
+      ...DEFAULT_CITY,
+      id: 2,
+      name: 'Moscow',
+      latitude: 55.756,
+      longitude: 37.617,
+    }
     const other = { ...DEFAULT_CITY, id: 3, name: 'Москва', latitude: 59.9343, longitude: 30.3351 }
 
     store.addFavorite(first)

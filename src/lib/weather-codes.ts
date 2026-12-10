@@ -1,12 +1,5 @@
 export type WeatherKind =
-  | 'clear'
-  | 'partly'
-  | 'cloudy'
-  | 'fog'
-  | 'drizzle'
-  | 'rain'
-  | 'snow'
-  | 'storm'
+  'clear' | 'partly' | 'cloudy' | 'fog' | 'drizzle' | 'rain' | 'snow' | 'storm'
 
 interface WeatherCondition {
   label: string
