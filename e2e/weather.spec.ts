@@ -26,7 +26,7 @@ test.describe('ATLAS weather', () => {
   }) => {
     const { externalRequests } = await mockOpenMeteo(page)
 
-    await page.goto('/')
+    await page.goto('/weather')
 
     await expect(page.locator('.current__name')).toContainText('Москва')
     await expect(page.locator('.current__temperature')).toContainText('+21')
@@ -39,7 +39,7 @@ test.describe('ATLAS weather', () => {
 
   test('b: a city picked from search is shown and kept after reload', async ({ page }) => {
     await mockOpenMeteo(page)
-    await page.goto('/')
+    await page.goto('/weather')
 
     await selectFromSearch(page, 'Токио', 'Токио')
 
@@ -54,7 +54,7 @@ test.describe('ATLAS weather', () => {
 
   test('c: a city added to favorites is listed and kept after reload', async ({ page }) => {
     await mockOpenMeteo(page)
-    await page.goto('/')
+    await page.goto('/weather')
 
     await selectFromSearch(page, 'Токио', 'Токио')
     await page.getByRole('button', { name: 'Избранное: Токио' }).click()
@@ -74,7 +74,7 @@ test.describe('ATLAS weather', () => {
 
   test('d: switching between favorites is kept after reload', async ({ page }) => {
     await mockOpenMeteo(page)
-    await page.goto('/')
+    await page.goto('/weather')
 
     await page.getByRole('button', { name: 'Избранное: Москва' }).click()
     await selectFromSearch(page, 'Токио', 'Токио')
@@ -94,7 +94,7 @@ test.describe('ATLAS weather', () => {
 
   test('e: removing a favorite is kept after reload', async ({ page }) => {
     await mockOpenMeteo(page)
-    await page.goto('/')
+    await page.goto('/weather')
 
     await page.getByRole('button', { name: 'Избранное: Москва' }).click()
     await selectFromSearch(page, 'Токио', 'Токио')
@@ -113,7 +113,7 @@ test.describe('ATLAS weather', () => {
 
   test('f: a search without results shows a neutral state and no filters', async ({ page }) => {
     await mockOpenMeteo(page)
-    await page.goto('/')
+    await page.goto('/weather')
 
     await openSearch(page)
     await page.getByRole('textbox', { name: 'Название города' }).fill('абракадабра')
@@ -128,7 +128,7 @@ test.describe('ATLAS weather', () => {
     page,
   }) => {
     await mockOpenMeteo(page)
-    await page.goto('/')
+    await page.goto('/weather')
     await expect(page.locator('.current__range')).toBeVisible()
 
     const blocked = await page.evaluate(() =>
@@ -167,7 +167,7 @@ test.describe('ATLAS weather', () => {
         : route.fallback(),
     )
 
-    await page.goto('/')
+    await page.goto('/weather')
 
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
       'Не удалось загрузить погоду',

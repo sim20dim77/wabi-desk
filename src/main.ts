@@ -6,6 +6,7 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { createApp } from 'vue'
 
 import App from '@/App.vue'
+import { router } from '@/router'
 
 import '@/styles/tokens.css'
 import '@/styles/base.css'
@@ -13,4 +14,4 @@ import '@/styles/base.css'
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
 
-createApp(App).use(pinia).mount('#app')
+createApp(App).use(pinia).use(router).mount('#app')

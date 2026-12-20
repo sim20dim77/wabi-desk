@@ -51,6 +51,16 @@ export function formatCityClock(date: Date, timeZone: string): string {
   }).format(date)
 }
 
+export function formatClockWithSeconds(date: Date, timeZone: string): string {
+  return new Intl.DateTimeFormat('ru-RU', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+    timeZone,
+  }).format(date)
+}
+
 export function formatCityDate(date: Date, timeZone: string): string {
   const formatted = new Intl.DateTimeFormat('ru-RU', {
     weekday: 'long',

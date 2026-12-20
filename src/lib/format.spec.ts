@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   formatCityClock,
   formatCityDate,
+  formatClockWithSeconds,
   formatCoordinates,
   formatLocalTime,
   formatLocalWeekday,
@@ -60,6 +61,10 @@ describe('city time formatting', () => {
 
   it('formats the clock in the city timezone', () => {
     expect(formatCityClock(instant, 'Europe/Moscow')).toBe('14:05')
+  })
+
+  it('formats the clock with seconds in the given timezone', () => {
+    expect(formatClockWithSeconds(instant, 'Europe/Moscow')).toBe('14:05:00')
   })
 
   it('formats the date in the city timezone', () => {

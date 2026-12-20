@@ -9,14 +9,14 @@ test.describe('documentation screenshots', () => {
   })
 
   test('dashboard', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/weather')
 
     await expect(page.locator('.daily__row')).toHaveCount(7)
     await page.screenshot({ path: 'docs/dashboard.png', fullPage: true, animations: 'disabled' })
   })
 
   test('city search', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/weather')
 
     await page.getByRole('button', { name: 'Найти город' }).first().click()
     await page.getByRole('textbox', { name: 'Название города' }).fill('Токио')
