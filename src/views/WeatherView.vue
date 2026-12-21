@@ -106,7 +106,7 @@ function chooseCity(city: City): void {
         <span v-if="observedTime">Наблюдение {{ observedTime }}</span>
         <span v-else>Open-Meteo / Forecast</span>
         <RouterLink class="main__link" to="/">Рабочее пространство</RouterLink>
-        <span>ATLAS / 01</span>
+        <span>WABI DESK / 01</span>
       </footer>
     </main>
 

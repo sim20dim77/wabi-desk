@@ -81,7 +81,7 @@ function placeLabel(city: City): string {
   >
     <div class="search__panel">
       <header class="search__top">
-        <p class="search__brand">ATLAS</p>
+        <p class="search__brand">WABI DESK</p>
         <button
           type="button"
           class="search__close"

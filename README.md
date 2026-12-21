@@ -1,8 +1,8 @@
-# ATLAS
+# WABI DESK
 
 Тихий погодный атлас: текущая погода выбранного города, почасовой и семидневный прогноз, поиск городов и избранное. Desktop-first SPA без backend и API-ключей. Данные — [Open-Meteo](https://open-meteo.com).
 
-![Дашборд ATLAS](docs/dashboard.png)
+![Дашборд WABI DESK](docs/dashboard.png)
 
 ![Поиск города](docs/search.png)
 
@@ -20,14 +20,31 @@
 
 ## Стек
 
-- Vue 3, `<script setup lang="ts">`, TypeScript (strict), Vite
-- Pinia и `pinia-plugin-persistedstate`
+**Сборка и окружение**
+
+- Node.js 22.9+ (`engines` в `package.json`), npm
+- Vite 8 с `@vitejs/plugin-vue` 6
+- TypeScript 5.9 (strict), `vue-tsc` 3 для проверки типов в `.vue`
+
+**Приложение**
+
+- Vue 3.5, `<script setup lang="ts">` (Composition API), SPA
+- Vue Router 5 в history-режиме: `/` (рабочее пространство) и `/weather`
+- Pinia 4 и `pinia-plugin-persistedstate` 4 (в `localStorage` сохраняются только `currentCity` и `favorites`)
+- Open-Meteo Forecast и Geocoding API: публичные, без ключей и без backend
 - Нативный CSS с токенами (custom properties), без CSS-фреймворков
 - Шрифты Manrope и Inter, подключены локально через `@fontsource-variable`
-- Иконки `lucide-vue-next`, погодные глифы — собственные SVG
-- Vitest и Vue Test Utils для модульных и компонентных тестов
-- Playwright для E2E-тестов с моками Open-Meteo
-- ESLint и Prettier для проверки и единообразного форматирования кода
+- Иконки `lucide-vue-next` 0.577, погодные глифы — собственные SVG-компоненты
+
+**Тестирование**
+
+- Vitest 5 с jsdom и Vue Test Utils 2: модульные и компонентные тесты (`src/**/*.spec.ts`)
+- Playwright 1.65 (Chromium): E2E-тесты с моками Open-Meteo (`e2e/`)
+
+**Качество кода**
+
+- ESLint 10 с `typescript-eslint` 8 и `eslint-plugin-vue` 10
+- Prettier 3 для форматирования
 
 ## Быстрый старт
 

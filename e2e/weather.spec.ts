@@ -20,7 +20,7 @@ function favorites(page: Page) {
   return page.getByRole('navigation', { name: 'Избранные города' }).getByRole('listitem')
 }
 
-test.describe('ATLAS weather', () => {
+test.describe('WABI DESK weather', () => {
   test('a: first run shows Moscow weather with empty favorites and no external requests', async ({
     page,
   }) => {

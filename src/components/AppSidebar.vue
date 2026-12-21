@@ -52,7 +52,7 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
         />
         <circle cx="14" cy="14" r="4" fill="var(--accent)" />
       </svg>
-      <span class="brand__name">ATLAS</span>
+      <span class="brand__name">WABI DESK</span>
     </div>
     <p class="brand__subtitle">Погодный атлас / 01</p>
 
@@ -130,7 +130,7 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
         <span>Open-Meteo</span>
         <ArrowUpRight :size="12" :stroke-width="1.5" aria-hidden="true" />
       </a>
-      <span>ATLAS / 2026</span>
+      <span>WABI DESK / 2026</span>
     </footer>
   </aside>
 </template>
