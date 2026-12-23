@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WABI DESK</string>
+    <string name="title_activity_main">WABI DESK</string>
+    <string name="package_name">com.wabidesk.app</string>
+    <string name="custom_url_scheme">com.wabidesk.app</string>
+</resources>

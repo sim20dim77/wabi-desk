@@ -1,9 +1,12 @@
 node_modules/
 dist/
+release/
 coverage/
 .vite/
 playwright-report/
 test-results/
 .env*
 *.local
+*.jks
+*.keystore
 .DS_Store

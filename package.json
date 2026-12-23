@@ -1,8 +1,10 @@
 {
   "name": "wabi-desk",
   "private": true,
+  "description": "Тихий погодный атлас",
   "version": "0.2.1",
   "type": "module",
+  "main": "electron/main.cjs",
   "engines": {
     "node": ">=22.9.0"
   },
@@ -17,11 +19,47 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "electron:dev": "npm run build && electron .",
+    "electron:build": "npm run build && electron-builder --win --publish never",
+    "android:sync": "npm run build && cap sync android"
+  },
+  "build": {
+    "appId": "com.wabidesk.app",
+    "productName": "WABI DESK",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "sim20dim77",
+      "repo": "wabi-desk",
+      "releaseType": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "WABI-DESK-Setup-${version}.${ext}"
+    }
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",
+    "electron-updater": "^6.8.11",
     "lucide-vue-next": "^0.577.0",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
@@ -29,11 +67,14 @@
     "vue-router": "^5.7.6"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/test-utils": "^2.6.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "eslint": "^10.16.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",

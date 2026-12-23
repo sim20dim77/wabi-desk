@@ -79,6 +79,58 @@ npx playwright install chromium
 | `npm run test:watch`   | Запускает Vitest в watch-режиме                                               |
 | `npm run test:e2e`     | Собирает приложение, поднимает `preview` на порту 4173 и запускает Playwright |
 
+## Сборка приложений
+
+Веб-версия собирается командой `npm run build`. Из неё делаются два приложения.
+
+**Windows (`.exe`)** — Electron. Главный процесс в `electron/main.cjs` отдаёт `dist/` через схему `app://`, поэтому `/weather` открывается и после перезагрузки.
+
+```sh
+npm run electron:dev      # запуск в окне Electron из dist/
+npm run electron:build    # установщик release/WABI-DESK-Setup-<версия>.exe
+```
+
+**Android (`.apk`)** — Capacitor. Нативный проект лежит в `android/`.
+
+```sh
+npm run android:sync      # сборка dist/ и копирование в android/
+cd android && ./gradlew assembleRelease
+```
+
+Для `assembleRelease` нужны JDK 21 и Android SDK. Сборку можно не делать локально: её выполняет GitHub Actions.
+
+## Обновления и выпуск версии
+
+Обновления выходят через GitHub Releases репозитория `sim20dim77/wabi-desk`.
+
+- **Windows:** `electron-updater` при запуске проверяет последний Release. Если версия новее, установщик скачивается в фоне и ставится при выходе из приложения. Установщик не подписан, поэтому SmartScreen покажет предупреждение.
+- **Android:** при запуске приложение запрашивает `releases/latest` через GitHub API. Если версия новее, появляется подтверждение, и APK открывается в браузере для скачивания и установки. Android ставит обновление только поверх APK с той же подписью.
+
+Выпуск версии:
+
+1. Увеличьте `version` в `package.json`.
+2. Закоммитьте и создайте тег с тем же номером: `git tag v0.2.2 && git push origin v0.2.2`.
+3. GitHub Actions (`.github/workflows/release.yml`) соберёт `.exe` и `.apk` и создаст Release. Если версия тега не совпадает с `package.json`, публикация не начнётся.
+
+Для подписи APK нужны секреты репозитория (Settings → Secrets and variables → Actions):
+
+| Секрет                      | Значение                |
+| --------------------------- | ----------------------- |
+| `ANDROID_KEYSTORE_BASE64`   | файл ключа в base64     |
+| `ANDROID_KEYSTORE_PASSWORD` | пароль хранилища ключей |
+| `ANDROID_KEY_ALIAS`         | имя ключа               |
+| `ANDROID_KEY_PASSWORD`      | пароль ключа            |
+
+Создать ключ (один раз, файл храните в надёжном месте вне репозитория):
+
+```sh
+keytool -genkeypair -v -keystore wabi-desk.jks -alias wabidesk -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Закодировать в base64 (PowerShell): `[Convert]::ToBase64String([IO.File]::ReadAllBytes("wabi-desk.jks"))`.
+
+Потеря ключа означает, что установленные APK нельзя будет обновить. Ключ нужно не терять и не менять.
+
 ## Структура
 
 ```text
