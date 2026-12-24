@@ -105,12 +105,12 @@ const coordinates = computed(() => formatCoordinates(props.city.latitude, props.
 }
 
 .orb__ring {
-  stroke: rgba(247, 246, 242, 0.3);
+  stroke: var(--orb-ring);
   stroke-width: 1;
 }
 
 .orb__ring--inner {
-  stroke: rgba(247, 246, 242, 0.18);
+  stroke: var(--orb-ring-inner);
   stroke-dasharray: 2 5;
 }
 

@@ -20,7 +20,7 @@ import WorkspaceClock from '@/components/WorkspaceClock.vue'
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 100vh;
+  min-height: var(--app-height);
   padding: var(--space-6);
 }
 

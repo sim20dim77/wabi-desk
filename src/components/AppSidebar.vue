@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, MapPin, Search, X } from 'lucide-vue-next'
+import { ArrowUpRight, MapPin, Search, Settings, X } from 'lucide-vue-next'
 import { computed } from 'vue'
 
 import { citiesMatch } from '@/lib/cities'
@@ -53,6 +53,9 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
         <circle cx="14" cy="14" r="4" fill="var(--accent)" />
       </svg>
       <span class="brand__name">WABI DESK</span>
+      <RouterLink class="brand__settings" to="/settings" aria-label="Настройки">
+        <Settings :size="14" :stroke-width="1.5" aria-hidden="true" />
+      </RouterLink>
     </div>
     <p class="brand__subtitle">Погодный атлас / 01</p>
 
@@ -138,10 +141,10 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
 <style scoped>
 .sidebar {
   position: sticky;
-  top: 0;
+  top: var(--safe-area-inset-top, 0px);
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: var(--app-height);
   padding: var(--space-7) var(--space-6) var(--space-6);
   border-right: 1px solid var(--line);
   overflow-y: auto;
@@ -165,6 +168,22 @@ const timezoneOffset = computed(() => formatTimezoneOffset(props.now, props.city
   font-weight: 300;
   letter-spacing: 0.24em;
   line-height: 1;
+}
+
+.brand__settings {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px auto;
+  color: var(--muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.brand__settings:hover {
+  color: var(--ink);
 }
 
 .brand__subtitle {

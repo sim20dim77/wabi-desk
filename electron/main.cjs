@@ -1,4 +1,4 @@
-const { app, BrowserWindow, net, protocol } = require('electron')
+const { app, BrowserWindow, ipcMain, net, protocol } = require('electron')
 const { autoUpdater } = require('electron-updater')
 const fs = require('node:fs')
 const path = require('node:path')
@@ -19,6 +19,11 @@ function resolveFile(requestUrl) {
   return isFile ? candidate : path.join(distDir, 'index.html')
 }
 
+ipcMain.on('window:background', (event, color) => {
+  if (typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color)) return
+  BrowserWindow.fromWebContents(event.sender)?.setBackgroundColor(color)
+})
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1280,
@@ -29,6 +34,7 @@ function createWindow() {
     autoHideMenuBar: true,
     backgroundColor: '#f6f1ea',
     webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

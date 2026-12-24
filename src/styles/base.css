@@ -5,6 +5,8 @@
 }
 
 html {
+  --app-height: calc(100vh - var(--safe-area-inset-top, 0px) - var(--safe-area-inset-bottom, 0px));
+
   min-width: 320px;
   background: var(--bg);
   color: var(--ink);
@@ -27,6 +29,8 @@ body {
 
 #app {
   min-height: 100vh;
+  padding: var(--safe-area-inset-top, 0px) var(--safe-area-inset-right, 0px)
+    var(--safe-area-inset-bottom, 0px) var(--safe-area-inset-left, 0px);
 }
 
 h1,

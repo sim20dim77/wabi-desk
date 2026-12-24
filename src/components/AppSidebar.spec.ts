@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { mount, RouterLinkStub } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
 import AppSidebar from '@/components/AppSidebar.vue'
@@ -11,6 +11,7 @@ describe('AppSidebar favorites', () => {
   function mountSidebar(favorites = [LONDON, TOKYO], city = TOKYO) {
     return mount(AppSidebar, {
       props: { city, now: new Date(), favorites },
+      global: { stubs: { RouterLink: RouterLinkStub } },
     })
   }
 

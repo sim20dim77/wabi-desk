@@ -126,7 +126,7 @@ function chooseCity(city: City): void {
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   width: 100%;
   max-width: var(--content-max);
-  min-height: 100vh;
+  min-height: var(--app-height);
   margin: 0 auto;
 }
 

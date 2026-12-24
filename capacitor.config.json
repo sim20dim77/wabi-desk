@@ -1,5 +1,14 @@
 {
   "appId": "com.wabidesk.app",
   "appName": "WABI DESK",
-  "webDir": "dist"
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#f2f1ed"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "LIGHT"
+    }
+  }
 }

@@ -2,7 +2,7 @@
   "name": "wabi-desk",
   "private": true,
   "description": "Тихий погодный атлас",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "type": "module",
   "main": "electron/main.cjs",
   "engines": {
